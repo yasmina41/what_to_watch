@@ -1,11 +1,10 @@
 from random import randrange
-
-from flask import abort, flash, redirect, render_template, url_for
-
+from flask import (
+    abort, flash, redirect, render_template, url_for
+)
 from . import app, db
 from .forms import OpinionForm
 from .models import Opinion
-
 
 @app.route('/')
 def index_view():
@@ -15,7 +14,6 @@ def index_view():
     offset_value = randrange(quantity)
     opinion = Opinion.query.offset(offset_value).first()
     return render_template('opinion.html', opinion=opinion)
-
 
 @app.route('/add', methods=['GET', 'POST'])
 def add_opinion_view():
@@ -34,7 +32,6 @@ def add_opinion_view():
         db.session.commit()
         return redirect(url_for('opinion_view', id=opinion.id))
     return render_template('add_opinion.html', form=form)
-
 
 @app.route('/opinion/<int:id>')
 def opinion_view(id):

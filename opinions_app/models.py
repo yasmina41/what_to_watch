@@ -1,7 +1,5 @@
 from datetime import datetime
-
 from . import db
-
 
 class Opinion(db.Model):
     id = db.Column(db.Integer, primary_key=True)
